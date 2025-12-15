@@ -10,6 +10,7 @@ A modern, full-stack e-commerce application for shoes built with React, TypeScri
 - 🔍 Advanced product filtering (brand, category, size, color, price)
 - ⭐ Product ratings and reviews
 - 🎨 Modern UI with Tailwind CSS and Radix UI components
+- Added testing commit
 
 ## Tech Stack
 
