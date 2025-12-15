@@ -145,3 +145,5 @@ This application is ready to deploy on various platforms:
 ## License
 
 MIT License - see LICENSE file for details
+
+# SoleStore
