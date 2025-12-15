@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ProductGrid } from "@/components/product-grid";
 import { ProductFilters } from "@/components/product-filters";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import type { Product, ProductFilter } from "@shared/schema";
+import type { Product, ProductFilter, Brand, Category } from "@shared/schema";
 
 export default function Shop() {
   const searchString = useSearch();
@@ -15,10 +15,10 @@ export default function Shop() {
     const filters: ProductFilter = {};
 
     const brand = params.get("brand");
-    if (brand) filters.brands = [brand as ProductFilter["brands"][number][number]];
+    if (brand) filters.brands = [brand as Brand];
 
     const category = params.get("category");
-    if (category) filters.categories = [category as ProductFilter["categories"][number][number]];
+    if (category) filters.categories = [category as Category];
 
     const search = params.get("search");
     if (search) filters.search = search;

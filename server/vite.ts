@@ -1,10 +1,14 @@
-import { type Express } from "express";
+import express, { type Express } from "express";
 import { createServer as createViteServer, createLogger } from "vite";
 import { type Server } from "http";
 import viteConfig from "../vite.config";
 import fs from "fs";
 import path from "path";
+import { fileURLToPath } from "url";
 import { nanoid } from "nanoid";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const viteLogger = createLogger();
 
@@ -29,6 +33,9 @@ export async function setupVite(server: Server, app: Express) {
     appType: "custom",
   });
 
+  // Serve static assets from attached_assets directory
+  app.use('/attached_assets', express.static(path.resolve(__dirname, '..', 'attached_assets')));
+
   app.use(vite.middlewares);
 
   app.use("*", async (req, res, next) => {
@@ -36,7 +43,7 @@ export async function setupVite(server: Server, app: Express) {
 
     try {
       const clientTemplate = path.resolve(
-        import.meta.dirname,
+        __dirname,
         "..",
         "client",
         "index.html",
